@@ -2,6 +2,7 @@ using FastEndpoints;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using ShippingAPI.Data;
+using ShippingAPI.Shared;
 
 namespace ShippingAPI.Features.Veiculo;
 
@@ -27,14 +28,14 @@ public record VeiculoItemResponse(
     string TipoVeiculo
 );
 
-public class ListarVeiculosEndpoint : Endpoint<ListarVeiculosRequest, List<VeiculoItemResponse>>
+public class ListarVeiculosEndpoint : Endpoint<ListarVeiculosRequest, PagedList<VeiculoItemResponse>>
 {
     public override void Configure()
     {
         Get("/api/veiculos");
         AllowAnonymous();
         Description(d => d
-            .Produces<List<VeiculoItemResponse>>(200)
+            .Produces<PagedList<VeiculoItemResponse>>(200)
             .ProducesProblem(400));
     }
 
@@ -42,19 +43,17 @@ public class ListarVeiculosEndpoint : Endpoint<ListarVeiculosRequest, List<Veicu
     {
         var db = Resolve<ShippingDbContext>();
 
-        var veiculos = await db.Veiculos
+        var query = db.Veiculos
             .Include(v => v.TipoVeiculo)
             .OrderBy(v => v.Id)
-            .Skip((req.Page - 1) * req.PageSize)
-            .Take(req.PageSize)
-            .ToListAsync(ct);
+            .Select(v => new VeiculoItemResponse(
+                v.Id,
+                v.Placa,
+                v.TipoVeiculo.Nome
+            ));
 
-        var response = veiculos.Select(v => new VeiculoItemResponse(
-            v.Id,
-            v.Placa,
-            v.TipoVeiculo.Nome
-        )).ToList();
+        var result = await PagedList<VeiculoItemResponse>.CreateAsync(query, req.Page, req.PageSize, ct);
 
-        await SendOkAsync(response, ct);
+        await SendOkAsync(result, ct);
     }
 }

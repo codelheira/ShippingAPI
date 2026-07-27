@@ -2,6 +2,7 @@ using FastEndpoints;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using ShippingAPI.Data;
+using ShippingAPI.Shared;
 
 namespace ShippingAPI.Features.Carga;
 
@@ -31,14 +32,14 @@ public record CargaItemResponse(
     string VeiculoPlaca
 );
 
-public class ListarCargasEndpoint : Endpoint<ListarCargasRequest, List<CargaItemResponse>>
+public class ListarCargasEndpoint : Endpoint<ListarCargasRequest, PagedList<CargaItemResponse>>
 {
     public override void Configure()
     {
         Get("/api/cargas");
         AllowAnonymous();
         Description(d => d
-            .Produces<List<CargaItemResponse>>(200)
+            .Produces<PagedList<CargaItemResponse>>(200)
             .ProducesProblem(400));
     }
 
@@ -46,24 +47,22 @@ public class ListarCargasEndpoint : Endpoint<ListarCargasRequest, List<CargaItem
     {
         var db = Resolve<ShippingDbContext>();
 
-        var cargas = await db.Cargas
+        var query = db.Cargas
             .Include(c => c.Veiculo)
             .Include(c => c.StatusCarga)
             .OrderByDescending(c => c.DataCriacao)
-            .Skip((req.Page - 1) * req.PageSize)
-            .Take(req.PageSize)
-            .ToListAsync(ct);
+            .Select(c => new CargaItemResponse(
+                c.Id,
+                c.Responsavel,
+                c.Origem,
+                c.Destino,
+                c.StatusCarga.Nome,
+                c.DataCriacao,
+                c.Veiculo.Placa
+            ));
 
-        var response = cargas.Select(c => new CargaItemResponse(
-            c.Id,
-            c.Responsavel,
-            c.Origem,
-            c.Destino,
-            c.StatusCarga.Nome,
-            c.DataCriacao,
-            c.Veiculo.Placa
-        )).ToList();
+        var result = await PagedList<CargaItemResponse>.CreateAsync(query, req.Page, req.PageSize, ct);
 
-        await SendOkAsync(response, ct);
+        await SendOkAsync(result, ct);
     }
 }
