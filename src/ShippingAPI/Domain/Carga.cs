@@ -39,15 +39,20 @@ public class Carga
             builder.Property(c => c.DataCriacao)
                 .IsRequired();
 
+            builder.HasIndex(c => c.StatusCargaId);
+            builder.HasIndex(c => c.VeiculoId);
+
             builder.HasOne(c => c.StatusCarga)
                 .WithMany(s => s.Cargas)
                 .HasForeignKey(c => c.StatusCargaId)
-                .IsRequired();
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasOne(c => c.Veiculo)
                 .WithMany(v => v.Cargas)
                 .HasForeignKey(c => c.VeiculoId)
-                .IsRequired();
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

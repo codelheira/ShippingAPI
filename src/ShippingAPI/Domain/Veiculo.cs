@@ -24,10 +24,13 @@ public class Veiculo
                 .IsRequired()
                 .HasMaxLength(8);
 
+            builder.HasIndex(v => v.TipoVeiculoId);
+
             builder.HasOne(v => v.TipoVeiculo)
                 .WithMany(t => t.Veiculos)
                 .HasForeignKey(v => v.TipoVeiculoId)
-                .IsRequired();
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

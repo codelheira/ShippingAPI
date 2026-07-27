@@ -8,6 +8,8 @@ public class StatusCarga
     public int Id { get; set; }
     public string Nome { get; set; } = string.Empty;
 
+    private StatusCarga() { } // EF Core
+
     public StatusCarga(int id, string nome)
     {
         Id = id;

@@ -8,6 +8,8 @@ public class TipoVeiculo
     public int Id { get; set; }
     public string Nome { get; set; } = string.Empty;
 
+    private TipoVeiculo() { } // EF Core
+
     public TipoVeiculo(int id, string nome)
     {
         Id = id;
