@@ -7,6 +7,9 @@
 *.rsuser
 *.suo
 *.user
+
+# Development settings with secrets
+appsettings.Development.json
 *.userosscache
 *.sln.docstates
 

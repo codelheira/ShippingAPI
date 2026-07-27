@@ -2,8 +2,12 @@ using FastEndpoints;
 using FastEndpoints.Swagger;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
+using ShippingAPI.Data;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Ensure environment variables (e.g., DB_PASSWORD) are available to configuration
+builder.Configuration.AddEnvironmentVariables();
 
 // Configure Serilog
 builder.Host.UseSerilog((context, config) =>
@@ -27,14 +31,3 @@ app.UseSwaggerGen();
 app.MapHealthChecks("/healthz");
 
 app.Run();
-
-/// <summary>
-/// Stub DbContext for compilation. The real one will be created in a later task.
-/// </summary>
-public class ShippingDbContext : DbContext
-{
-    public ShippingDbContext(DbContextOptions<ShippingDbContext> options)
-        : base(options)
-    {
-    }
-}
