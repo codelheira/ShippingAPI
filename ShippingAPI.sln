@@ -7,6 +7,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ShippingAPI", "ShippingAPI\
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TestesUnitarios", "TestesUnitarios\TestesUnitarios.csproj", "{6F0AE7D3-5F66-4A7B-9FB2-B90921CAC287}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ShippingAPI (New)", "src\ShippingAPI\ShippingAPI.csproj", "{86384BAE-0BC4-47E0-A082-0734F03A4AB8}"
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{F8EFE064-88F3-4EF5-A906-22B4CE09B7CE}"
 	ProjectSection(SolutionItems) = preProject
 		.editorconfig = .editorconfig
@@ -26,7 +28,11 @@ Global
 		{6F0AE7D3-5F66-4A7B-9FB2-B90921CAC287}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6F0AE7D3-5F66-4A7B-9FB2-B90921CAC287}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6F0AE7D3-5F66-4A7B-9FB2-B90921CAC287}.Release|Any CPU.Build.0 = Release|Any CPU
-	EndGlobalSection
+		{86384BAE-0BC4-47E0-A082-0734F03A4AB8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{86384BAE-0BC4-47E0-A082-0734F03A4AB8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{86384BAE-0BC4-47E0-A082-0734F03A4AB8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{86384BAE-0BC4-47E0-A082-0734F03A4AB8}.Release|Any CPU.Build.0 = Release|Any CPU
+		EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
