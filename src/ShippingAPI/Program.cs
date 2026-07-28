@@ -46,3 +46,5 @@ app.UseSwaggerGen();
 // Health checks are handled via FastEndpoints endpoint at /healthz
 
 app.Run();
+
+public partial class Program { }
